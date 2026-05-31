@@ -15,7 +15,7 @@ public class Customer {
     private LocalTime arrivalTime;
     private LocalTime serviceStartTime;
     private LocalTime serviceEndTime;
-    private int priority; // 1=Senior/PWD, 2=Regular
+    private int priority; 
 
     public static final String[] TRANSACTION_TYPES = {
         "Cash Deposit",
@@ -40,7 +40,6 @@ public class Customer {
         counter = 1;
     }
 
-    // --- Getters & Setters ---
     public int getTicketNumber() { return ticketNumber; }
     public String getName() { return name; }
     public String getTransactionType() { return transactionType; }

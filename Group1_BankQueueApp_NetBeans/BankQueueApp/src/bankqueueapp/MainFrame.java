@@ -10,11 +10,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.ArrayList;
 
-/**
- * Main GUI Frame - Bank Queue Management System
- * Designed for NetBeans IDE (Swing)
- * Group 1 - Banking System
- */
 public class MainFrame extends JFrame {
 
     // Colors
@@ -76,13 +71,12 @@ public class MainFrame extends JFrame {
         add(buildStatusBar(), BorderLayout.SOUTH);
     }
 
-    // ===================== HEADER =====================
     private JPanel buildHeader() {
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(BANK_NAVY);
         header.setBorder(new EmptyBorder(10, 20, 10, 20));
 
-        JLabel title = new JLabel("🏦  National Bank — Queue Management System");
+        JLabel title = new JLabel("National Bank — Queue Management System");
         title.setFont(new Font("Segoe UI", Font.BOLD, 20));
         title.setForeground(BANK_WHITE);
 
@@ -106,7 +100,6 @@ public class MainFrame extends JFrame {
         return header;
     }
 
-    // ===================== MAIN PANEL =====================
     private JPanel buildMainPanel() {
         JPanel main = new JPanel(new GridBagLayout());
         main.setBackground(PANEL_BG);
@@ -115,21 +108,18 @@ public class MainFrame extends JFrame {
         gbc.insets = new Insets(4, 4, 4, 4);
         gbc.fill = GridBagConstraints.BOTH;
 
-        // Left column: registration + tellers
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.28; gbc.weighty = 0.45;
         main.add(buildRegistrationPanel(), gbc);
 
         gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0.28; gbc.weighty = 0.55;
         main.add(buildTellerPanel(), gbc);
 
-        // Center: queues
         gbc.gridx = 1; gbc.gridy = 0; gbc.weightx = 0.38; gbc.weighty = 0.5; gbc.gridheight = 1;
-        main.add(buildQueuePanel("🚨  Priority Queue (Senior / PWD)", priorityTableModel = makeQueueModel(), true), gbc);
+        main.add(buildQueuePanel("Priority Queue (Senior / PWD)", priorityTableModel = makeQueueModel(), true), gbc);
 
         gbc.gridx = 1; gbc.gridy = 1; gbc.weighty = 0.5;
-        main.add(buildQueuePanel("👥  Regular Queue", regularTableModel = makeQueueModel(), false), gbc);
+        main.add(buildQueuePanel("Regular Queue", regularTableModel = makeQueueModel(), false), gbc);
 
-        // Right: served + stats
         gbc.gridx = 2; gbc.gridy = 0; gbc.weightx = 0.34; gbc.weighty = 0.7; gbc.gridheight = 1;
         main.add(buildServedPanel(), gbc);
 
@@ -139,9 +129,8 @@ public class MainFrame extends JFrame {
         return main;
     }
 
-    // ===================== REGISTRATION =====================
     private JPanel buildRegistrationPanel() {
-        JPanel p = titledPanel("📋  Customer Registration");
+        JPanel p = titledPanel("Customer Registration");
         p.setLayout(new GridBagLayout());
         GridBagConstraints g = new GridBagConstraints();
         g.insets = new Insets(5, 5, 5, 5);
@@ -185,9 +174,8 @@ public class MainFrame extends JFrame {
         return p;
     }
 
-    // ===================== TELLER PANEL =====================
     private JPanel buildTellerPanel() {
-        JPanel p = titledPanel("🪟  Teller Windows");
+        JPanel p = titledPanel("Teller Windows");
         p.setLayout(new GridLayout(NUM_TELLERS, 1, 5, 5));
         p.setBorder(BorderFactory.createCompoundBorder(
             p.getBorder(), new EmptyBorder(5, 5, 5, 5)));
@@ -240,7 +228,6 @@ public class MainFrame extends JFrame {
         return p;
     }
 
-    // ===================== QUEUE TABLES =====================
     private DefaultTableModel makeQueueModel() {
         return new DefaultTableModel(
             new String[]{"Ticket", "Name", "Transaction", "Type", "Arrival"}, 0) {
@@ -270,14 +257,12 @@ public class MainFrame extends JFrame {
         countLbl.setForeground(Color.GRAY);
         p.add(countLbl, BorderLayout.SOUTH);
 
-        // update count when model changes
         model.addTableModelListener(e -> countLbl.setText("Waiting: " + model.getRowCount()));
         return p;
     }
 
-    // ===================== SERVED PANEL =====================
     private JPanel buildServedPanel() {
-        JPanel p = titledPanel("✅  Served Customers");
+        JPanel p = titledPanel("Served Customers");
         p.setLayout(new BorderLayout(3, 3));
 
         servedTableModel = new DefaultTableModel(
@@ -293,9 +278,8 @@ public class MainFrame extends JFrame {
         return p;
     }
 
-    // ===================== STATS PANEL =====================
     private JPanel buildStatsPanel() {
-        JPanel p = titledPanel("📊  Statistics");
+        JPanel p = titledPanel("Statistics");
         p.setLayout(new GridLayout(4, 2, 5, 5));
         p.setBorder(BorderFactory.createCompoundBorder(p.getBorder(), new EmptyBorder(8, 8, 8, 8)));
 
@@ -311,7 +295,6 @@ public class MainFrame extends JFrame {
         return p;
     }
 
-    // ===================== STATUS BAR =====================
     private JPanel buildStatusBar() {
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
         bar.setBackground(BANK_NAVY);
@@ -322,7 +305,6 @@ public class MainFrame extends JFrame {
         return bar;
     }
 
-    // ===================== LOGIC =====================
     private void handleEnqueue() {
         String name = txtName.getText().trim();
         if (name.isEmpty()) {
@@ -335,7 +317,6 @@ public class MainFrame extends JFrame {
         Customer c = new Customer(name, txn, priority);
         queueManager.enqueue(c);
 
-        // Add to correct table
         DefaultTableModel model = priority ? priorityTableModel : regularTableModel;
         model.addRow(new Object[]{
             c.getTicketDisplay(), c.getName(), c.getTransactionType(),
@@ -351,7 +332,7 @@ public class MainFrame extends JFrame {
     private void showTicket(Customer c) {
         String msg = String.format(
             "═══════════════════════════════\n" +
-            "       🏦 NATIONAL BANK\n" +
+            "       NATIONAL BANK\n" +
             "       QUEUE TICKET\n" +
             "═══════════════════════════════\n" +
             "  Ticket No. : %s\n" +
@@ -361,7 +342,7 @@ public class MainFrame extends JFrame {
             "  Arrived     : %s\n" +
             "═══════════════════════════════\n" +
             "  Please wait for your number\n" +
-            "  to be called. Thank you! 😊\n" +
+            "  to be called. Thank you! \n" +
             "═══════════════════════════════",
             c.getTicketDisplay(), c.getName(), c.getTransactionType(),
             c.getPriorityLabel(), c.getFormattedArrival()
@@ -467,7 +448,6 @@ public class MainFrame extends JFrame {
         clockTimer.start();
     }
 
-    // ===================== STYLE HELPERS =====================
     private JPanel titledPanel(String title) {
         JPanel p = new JPanel();
         p.setBackground(BANK_WHITE);
